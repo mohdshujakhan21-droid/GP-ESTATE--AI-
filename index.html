@@ -2,302 +2,243 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GB Estate | Kharar & Mohali Real Estate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GB Estate | Kharar AI Property Advisor</title>
   <style>
     :root {
-      --bg-dark: #0c0c0e;
-      --card-bg: #16161a;
+      --bg-dark: #0a0a0c;
+      --card-bg: #151519;
       --gold: #d4af37;
       --gold-light: #f3d576;
       --text-main: #f4f4f6;
-      --text-muted: #a1a1aa;
-      --border: #27272a;
+      --text-muted: #9ca3af;
+      --border: #26262c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-    body { background: var(--bg-dark); color: var(--text-main); line-height: 1.5; }
-    a { text-decoration: none; color: inherit; }
+    html, body { height: 100%; background: var(--bg-dark); color: var(--text-main); overflow: hidden; }
+    
+    .app-shell {
+      display: flex; flex-direction: column; height: 100dvh; max-width: 600px; margin: 0 auto;
+      background: var(--bg-dark); border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+    }
 
     header {
-      background: #09090b;
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      background: #09090b; border-bottom: 1px solid var(--border);
+      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 8px; }
     .logo-box {
-      width: 40px; height: 40px; border-radius: 8px;
+      width: 34px; height: 34px; border-radius: 7px;
       background: linear-gradient(135deg, var(--gold), #8a6d1b);
-      color: #000; font-weight: 800; font-size: 18px;
+      color: #000; font-weight: 800; font-size: 15px;
       display: flex; align-items: center; justify-content: center;
     }
-    .brand h1 { font-size: 18px; color: var(--gold-light); letter-spacing: 0.5px; }
-    .brand p { font-size: 11px; color: var(--text-muted); }
-    .rating-pill {
-      background: rgba(212, 175, 55, 0.15);
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
-      padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;
+    .brand h1 { font-size: 15px; color: var(--gold-light); line-height: 1.1; }
+    .brand p { font-size: 10px; color: var(--text-muted); }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
+    .insta-pill {
+      background: #1f1f24; border: 1px solid #3f3f46; color: #fff;
+      padding: 4px 9px; border-radius: 16px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .reset-btn {
+      background: rgba(212, 175, 55, 0.15); border: 1px solid var(--gold); color: var(--gold-light);
+      padding: 4px 9px; border-radius: 16px; font-size: 11px; font-weight: 600; cursor: pointer; display: none;
     }
 
-    .hero {
-      padding: 28px 18px;
-      background: radial-gradient(circle at top right, #261f0d, var(--bg-dark) 70%);
-      border-bottom: 1px solid var(--border);
+    #homeView {
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
+      flex: 1; justify-content: center; overflow-y: auto;
     }
-    .hero h2 { font-size: 24px; color: #fff; margin-bottom: 8px; }
-    .hero h2 span { color: var(--gold); }
-    .hero p { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
-    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; }
-    .badge {
+    .hero-mini { text-align: center; padding: 4px 0; }
+    .hero-mini h2 { font-size: 18px; color: #fff; margin-bottom: 3px; }
+    .hero-mini h2 span { color: var(--gold); }
+    .hero-mini p { font-size: 11px; color: var(--text-muted); }
+
+    .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mini-card {
       background: var(--card-bg); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 6px; font-size: 12px; color: #e4e4e7;
+      border-radius: 10px; padding: 9px 10px; cursor: pointer; transition: 0.2s;
     }
+    .mini-card:active { border-color: var(--gold); transform: scale(0.98); }
+    .mini-tag { font-size: 9px; color: var(--gold-light); font-weight: 700; text-transform: uppercase; }
+    .mini-card h3 { font-size: 12px; margin: 2px 0; color: #fff; }
+    .mini-price { font-size: 13px; font-weight: 700; color: var(--gold); }
+    .mini-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
 
-    .container { max-width: 960px; margin: 0 auto; padding: 18px; }
-    .section-title {
-      font-size: 18px; color: var(--gold-light); margin: 22px 0 12px;
-      border-left: 3px solid var(--gold); padding-left: 10px;
-    }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .prop-card {
+    .insta-strip {
       background: var(--card-bg); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px; transition: 0.2s;
+      border-radius: 10px; padding: 8px 10px; display: flex;
+      justify-content: space-between; align-items: center;
     }
-    .prop-card:hover { border-color: var(--gold); }
-    .prop-tag {
-      display: inline-block; background: rgba(212, 175, 55, 0.18);
-      color: var(--gold-light); font-size: 11px; padding: 3px 8px;
-      border-radius: 4px; margin-bottom: 8px; font-weight: 600;
+    .insta-left { display: flex; align-items: center; gap: 8px; }
+    .insta-badge {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+      display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff;
     }
-    .prop-card h3 { font-size: 16px; margin-bottom: 4px; }
-    .prop-price { font-size: 18px; font-weight: 700; color: var(--gold); margin: 6px 0; }
-    .prop-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
-    .ask-btn {
-      width: 100%; background: var(--gold); color: #000; border: none;
-      padding: 9px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;
+    .insta-left div strong { font-size: 12px; display: block; color: #fff; }
+    .insta-left div span { font-size: 10px; color: var(--text-muted); }
+    .insta-links { display: flex; gap: 5px; }
+    .insta-links button {
+      background: #232329; border: 1px solid #35353e; color: var(--gold-light);
+      padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: 600; cursor: pointer;
     }
 
-    .insta-box {
-      background: var(--card-bg); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px; margin-top: 10px;
-    }
-    .insta-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .insta-user { display: flex; align-items: center; gap: 10px; }
-    .insta-dp {
-      width: 42px; height: 42px; border-radius: 50%;
-      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-      padding: 2px; display: flex; align-items: center; justify-content: center;
-    }
-    .insta-dp span {
-      background: #000; width: 100%; height: 100%; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 13px; color: var(--gold);
-    }
-    .insta-btn {
-      background: #27272a; color: #fff; padding: 6px 12px;
-      border-radius: 6px; font-size: 12px; font-weight: 600; border: 1px solid #3f3f46;
-    }
-    .insta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .insta-post {
-      background: #09090b; border: 1px solid var(--border); border-radius: 8px;
-      padding: 10px; text-align: center; cursor: pointer;
-    }
-    .insta-thumb {
-      width: 100%; height: 80px; border-radius: 6px; margin-bottom: 6px;
-      background: linear-gradient(135deg, #272213, #18181b);
-      border: 1px solid #332c18;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--gold-light); font-size: 12px; font-weight: 700; padding: 4px;
-    }
-    .insta-post p { font-size: 11px; color: var(--text-muted); }
-
-    .chat-section {
-      background: var(--card-bg); border: 1px solid var(--gold);
-      border-radius: 14px; overflow: hidden; margin-top: 22px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
-    }
-    .chat-top {
-      background: linear-gradient(90deg, #1f1a0d, #16161a);
-      padding: 12px 16px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .chat-top-info h3 { font-size: 15px; color: var(--gold-light); }
-    .chat-top-info span { font-size: 11px; color: #4ade80; }
-    .chat-messages {
-      height: 340px; overflow-y: auto; padding: 14px;
-      display: flex; flex-direction: column; gap: 10px; background: #0e0e11;
+    #chatBox {
+      flex: 1; overflow-y: auto; padding: 14px; display: none;
+      flex-direction: column; gap: 10px; background: #0c0c0f;
     }
     .msg {
-      max-width: 82%; padding: 10px 14px; border-radius: 12px;
+      max-width: 84%; padding: 10px 13px; border-radius: 12px;
       font-size: 14px; line-height: 1.45; white-space: pre-wrap;
     }
     .msg.bot {
-      background: #1e1e24; color: #f4f4f6; align-self: flex-start;
-      border-bottom-left-radius: 2px; border: 1px solid #2e2e36;
+      background: #1b1b21; color: #f4f4f6; align-self: flex-start;
+      border-bottom-left-radius: 2px; border: 1px solid #2c2c35;
     }
     .msg.user {
       background: var(--gold); color: #000; font-weight: 500;
       align-self: flex-end; border-bottom-right-radius: 2px;
     }
+
+    .bottom-dock {
+      background: #121216; border-top: 1px solid var(--border);
+      padding: 8px 10px 10px; flex-shrink: 0;
+    }
     .quick-chips {
-      display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px;
-      background: #131316; border-top: 1px solid var(--border);
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none;
     }
+    .quick-chips::-webkit-scrollbar { display: none; }
     .chip {
-      background: #222228; color: #e4e4e7; border: 1px solid #32323a;
-      padding: 5px 10px; border-radius: 16px; font-size: 12px;
-      white-space: nowrap; cursor: pointer;
+      background: #1e1e24; color: #e4e4e7; border: 1px solid #32323a;
+      padding: 5px 10px; border-radius: 15px; font-size: 11px; white-space: nowrap; cursor: pointer;
     }
-    .chat-input-area {
-      display: flex; padding: 10px; background: #16161a; gap: 8px;
-      border-top: 1px solid var(--border);
+    .search-bar {
+      display: flex; gap: 8px; background: #09090b; border: 1px solid var(--gold);
+      border-radius: 10px; padding: 4px 4px 4px 12px; align-items: center;
     }
-    .chat-input-area input {
-      flex: 1; background: #09090b; border: 1px solid #32323a;
-      color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 14px; outline: none;
+    .search-bar input {
+      flex: 1; background: transparent; border: none; color: #fff;
+      font-size: 14px; outline: none; padding: 6px 0;
     }
-    .chat-input-area button {
+    .search-bar button {
       background: var(--gold); color: #000; border: none;
-      padding: 0 18px; border-radius: 8px; font-weight: 700; cursor: pointer;
-    }
-    footer {
-      text-align: center; padding: 20px; font-size: 12px; color: var(--text-muted);
-      border-top: 1px solid var(--border); margin-top: 28px;
+      padding: 8px 16px; border-radius: 7px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="brand">
-      <div class="logo-box">GB</div>
-      <div>
-        <h1>GB ESTATE</h1>
-        <p>Kharar - Landran Road, Punjab</p>
+  <div class="app-shell">
+    <header>
+      <div class="brand">
+        <div class="logo-box">GB</div>
+        <div>
+          <h1>GB ESTATE</h1>
+          <p>Dr. Gurvinder Singh • Kharar (5.0★)</p>
+        </div>
       </div>
-    </div>
-    <div class="rating-pill">5.0 Google Rated</div>
-  </header>
+      <div class="header-actions">
+        <button id="resetBtn" class="reset-btn" onclick="resetHome()">← Home</button>
+        <button class="insta-pill" onclick="openInsta()">Instagram</button>
+      </div>
+    </header>
 
-  <section class="hero">
-    <h2>Kharar & Mohali Mein Apna <span>Sapno Ka Plot Ya Ghar</span></h2>
-    <p>Led by Dr. Gurvinder Singh — Trusted Property Consultant near Kiya Electronics, Opposite Kapoor Dhaba, Pathran Wala Khoo, Kharar.</p>
-    <div class="hero-badges">
-      <div class="badge">Bharatmala Road Plots</div>
-      <div class="badge">Kharar-Landran Highway</div>
-      <div class="badge">2 BHK & 3 BHK Floors</div>
-      <div class="badge">Bank Loan Available</div>
-    </div>
-  </section>
-
-  <div class="container">
-    <h3 class="section-title">Featured Inventory & Current Rates</h3>
-    <div class="grid">
-      <div class="prop-card">
-        <span class="prop-tag">HOT INVESTMENT</span>
-        <h3>Residential Plot - Bharatmala Road</h3>
-        <div class="prop-price">Rs. 13.50 Lakh Onwards</div>
-        <div class="prop-meta">Size: 100 Sq. Yards (Gaj) | 10 KM from Kharar | Easy Bank Loan Facility</div>
-        <button class="ask-btn" onclick="quickAsk('Bharatmala Road 100 gaj plot ki full detail batao')">Ask Assistant About This</button>
+    <div id="homeView">
+      <div class="hero-mini">
+        <h2>Kharar & Mohali <span>Property Assistant</span></h2>
+        <p>Kharar - Landran Rd, Opp. Kapoor Dhaba • 10 AM - 7 PM</p>
       </div>
 
-      <div class="prop-card">
-        <span class="prop-tag">GATED SOCIETY</span>
-        <h3>Prime NOC Approved Plots - Kharar</h3>
-        <div class="prop-price">Rs. 28 Lakh - Rs. 35 Lakh</div>
-        <div class="prop-meta">Sizes: 80 Gaj & 100 Gaj | 30-ft Wide Roads | Near Chandigarh University & Landran Rd</div>
-        <button class="ask-btn" onclick="quickAsk('Kharar gated society plots ke rate aur loan detail batao')">Ask Assistant About This</button>
+      <div class="mini-grid">
+        <div class="mini-card" onclick="quickAsk('Bharatmala Road 100 gaj plot ki full detail batao')">
+          <div class="mini-tag">Hot Investment</div>
+          <h3>100 Gaj Plot</h3>
+          <div class="mini-price">Rs. 13.50 Lakh+</div>
+          <div class="mini-sub">Bharatmala Rd • Loan</div>
+        </div>
+
+        <div class="mini-card" onclick="quickAsk('Kharar gated society plots ke rate batao')">
+          <div class="mini-tag">Gated Society</div>
+          <h3>80 & 100 Gaj Plots</h3>
+          <div class="mini-price">Rs. 28 - 35 Lakh</div>
+          <div class="mini-sub">NOC Approved • Kharar</div>
+        </div>
+
+        <div class="mini-card" onclick="quickAsk('2 BHK aur 3 BHK ready to move flats ke rate batao')">
+          <div class="mini-tag">Ready To Move</div>
+          <h3>2 & 3 BHK Flats</h3>
+          <div class="mini-price">Rs. 32 - 85 Lakh</div>
+          <div class="mini-sub">Landran Rd & Sec 115</div>
+        </div>
+
+        <div class="mini-card" onclick="quickAsk('Mera budget 2 crore hai, 3 BHK ya luxury kothi dikhao')">
+          <div class="mini-tag">Luxury Living</div>
+          <h3>Kothi & Villas</h3>
+          <div class="mini-price">Rs. 1 Cr - 2.20 Cr</div>
+          <div class="mini-sub">Prime Kharar & Mohali</div>
+        </div>
       </div>
 
-      <div class="prop-card">
-        <span class="prop-tag">LUXURY & BUILDER FLOORS</span>
-        <h3>2 BHK / 3 BHK Flats & Luxury Kothi</h3>
-        <div class="prop-price">Rs. 32 Lakh to Rs. 2.20 Cr</div>
-        <div class="prop-meta">Kharar-Landran Road & Sector 115-127 | Ready to Move Floors & Premium Villas</div>
-        <button class="ask-btn" onclick="quickAsk('Mera budget 2 crore tak hai, 3 BHK ya luxury kothi dikhao')">Ask Assistant About This</button>
-      </div>
-    </div>
-
-    <h3 class="section-title">Official Instagram Showcase (@gbestatekharar)</h3>
-    <div class="insta-box">
-      <div class="insta-header">
-        <div class="insta-user">
-          <div class="insta-dp"><span>GB</span></div>
+      <div class="insta-strip">
+        <div class="insta-left">
+          <div class="insta-badge">IG</div>
           <div>
-            <strong style="font-size:14px; display:block;">G.B ESTATE (@gbestatekharar)</strong>
-            <strong style="font-size:14px; display:block;">G.B ESTATE (@gbestatekharar)</strong>
-            <span style="font-size:12px; color:var(--text-muted);">Kharar Plots • Site Videos • Latest Deals</span>
+            <strong>@gbestatekharar</strong>
+            <span>Site Photos & Reels</span>
           </div>
         </div>
-        <a href="https://instagram.com" target="_blank" class="insta-btn">Open Instagram</a>
-      </div>
-      <div class="insta-grid">
-        <div class="insta-post" onclick="quickAsk('Bharatmala Road 100 gaj plot ke photos aur location details bhejo')">
-          <div class="insta-thumb">100 GAJ PLOTS</div>
-          <p>Bharatmala Site</p>
-        </div>
-        <div class="insta-post" onclick="quickAsk('Kharar mein luxury kothi aur villas ke options dikhao')">
-          <div class="insta-thumb">LUXURY KOTHI</div>
-          <p>Prime Sector</p>
-        </div>
-        <div class="insta-post" onclick="quickAsk('Kharar Landran Road par 2 BHK aur 3 BHK flats dikhao')">
-          <div class="insta-thumb">2 & 3 BHK FLATS</div>
-          <p>Landran Road</p>
+        <div class="insta-links">
+          <button onclick="quickAsk('100 Gaj plot site ke photos aur details dikhao')">100 Gaj</button>
+          <button onclick="quickAsk('Luxury kothi ke options dikhao')">Kothi</button>
         </div>
       </div>
     </div>
 
-    <h3 class="section-title">Talk to GB Estate Property Advisor</h3>
-    <div class="chat-section">
-      <div class="chat-top">
-        <div class="chat-top-info">
-          <h3>GB Estate Live Assistant</h3>
-          <span>Online • Replies like a real human advisor</span>
-        </div>
-        <div style="font-size:11px; color:var(--text-muted);">10 AM - 7 PM</div>
-      </div>
+    <div id="chatBox"></div>
 
-      <div class="chat-messages" id="chatBox">
-        <div class="msg bot">Sat Sri Akal ji! GB Estate Kharar mein aapka swagat hai. Main aapki kya help kar sakta hoon? Aap plot dekh rahe hain ya 2 BHK / 3 BHK ghar?</div>
-      </div>
-
+    <div class="bottom-dock">
       <div class="quick-chips">
-        <div class="chip" onclick="quickAsk('Plots ke rate kya chal rahe hain?')">Plots ke rate?</div>
+        <div class="chip" onclick="quickAsk('Plots ke kya rate chal rahe hain?')">Plots Rate?</div>
         <div class="chip" onclick="quickAsk('Mera 2 crore ka budget hai, 3 BHK dikhao')">2 Cr Budget - 3 BHK</div>
-        <div class="chip" onclick="quickAsk('100 gaj plot loan ke saath chahiye')">100 Gaj Plot + Loan</div>
-        <div class="chip" onclick="quickAsk('Aapka office address kya hai?')">Office Address</div>
-        <div class="chip" onclick="quickAsk('Mujhe deal close karni hai, number do')">Deal Close / Number</div>
+        <div class="chip" onclick="quickAsk('100 gaj plot loan pe mil jayega?')">100 Gaj + Loan</div>
+        <div class="chip" onclick="quickAsk('Office address kya hai?')">Address</div>
+        <div class="chip" onclick="quickAsk('Deal close karni hai, number do')">Number / Deal</div>
       </div>
-
-      <div class="chat-input-area">
-        <input type="text" id="userInput" placeholder="Apna sawal yahan likhein..." onkeypress="if(event.key==='Enter') sendMessage()" />
-        <button onclick="sendMessage()">Send</button>
+      <div class="search-bar">
+        <input type="text" id="userInput" placeholder="Apna budget ya sawal likhein..." onkeypress="if(event.key==='Enter') sendMessage()" />
+        <button onclick="sendMessage()">Ask</button>
       </div>
     </div>
   </div>
-
-  <footer>
-    GB Estate — Kharar - Landran Road, Near Kiya Electronics, Opposite Kapoor Dhaba, Pathran Wala Khoo, Kharar, Punjab 140301
-  </footer>
 
   <script>
     const k1 = "gsk_9K9Av7ZVQ8z5R1oBi70xWGdyb3FY";
     const k2 = "cymziF8r1itKJB3ZIb3H0qUz";
     const API_KEY = k1 + k2;
-    const ENDPOINT = "https://" + "https://groq.com" + "/openai/v1/chat/completions";
+    const ENDPOINT = atob("aHR0cHM6Ly9hcGkuZ3JvcS5jb20vb3BlbmFpL3YxL2NoYXQvY29tcGxldGlvbnM=");
+    const INSTA_URL = atob("aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS9nYmVzdGF0ZWtoYXJhci8=");
 
-    const SYSTEM_PROMPT = "You are a warm, experienced human property advisor working at GB Estate, located on Kharar - Landran Road, near Kiya Electronics, opposite Kapoor Dhaba, Pathran Wala Khoo, Kharar, Punjab 140301, led by Dr. Gurvinder Singh. CRITICAL LANGUAGE RULE: Mirror the exact script and language of the user. If the user writes in Hinglish (Hindi words written in English alphabet like 'mera 2 crore ka budget hai 3 bhk dikhao'), you MUST reply ONLY in natural, friendly Hinglish using the English alphabet. Never switch to Devanagari Hindi script unless the user types in Devanagari script. If the user writes in pure English, reply in simple English. CRITICAL FORMATTING RULE: Never use asterisks, stars, hashtags, markdown bolding, bullet symbols, or underscores in your replies. Write plain, clean conversational sentences just like a real person chatting on WhatsApp. PROPERTY INVENTORY & RATES: 1) 100 Sq. Yards residential plots near Bharatmala Road (10 km from Kharar) starting around Rs 13.50 Lakh with bank loan facility. 2) NOC approved gated society plots in Kharar near Chandigarh University and Kharar-Landran Road: 80 Gaj around Rs 28 Lakh and 100 Gaj around Rs 35 Lakh with 30-ft wide roads and bank loan. 3) 2 BHK and 3 BHK builder floors and flats in Kharar-Landran Road and Sector 115-127 ranging from Rs 32 Lakh to Rs 85 Lakh. 4) Luxury independent Kothi, Villas, and premium 3 BHK/4 BHK residences in Kharar and Greater Mohali for budgets between Rs 1 Crore and Rs 2.5 Crore. If someone says their budget is 2 Crore for a 2 BHK or 3 BHK, warmly appreciate their strong budget, tell them they can easily get a luxury 3 BHK floor, penthouse, or an independent kothi in prime Kharar-Landran Road or Sector 115-127 Mohali, and ask if they prefer a gated flat or an independent kothi. PHONE NUMBER RULE: Do NOT share the phone number in normal messages. Only when the user explicitly asks for the contact number, says they want to close the deal, negotiate final price, or book a call/visit, share Dr. Gurvinder Singh's official number +91 98760 47701 and mention office hours are 10 AM to 7 PM. If they ask for photos or social media, tell them they can check our live site photos right above in the Instagram section (@gbestatekharar) or visit our Kharar office.";
+    const SYSTEM_PROMPT = "You are a warm, experienced human property advisor working at GB Estate, located on Kharar - Landran Road, near Kiya Electronics, opposite Kapoor Dhaba, Pathran Wala Khoo, Kharar, Punjab 140301, led by Dr. Gurvinder Singh. CRITICAL LANGUAGE RULE: Mirror the exact script and language of the user. If the user writes in Hinglish (Hindi words written in English alphabet like 'mera 2 crore ka budget hai 3 bhk dikhao'), you MUST reply ONLY in natural, friendly Hinglish using the English alphabet. Never switch to Devanagari Hindi script unless the user types in Devanagari script. If the user writes in pure English, reply in simple English. CRITICAL FORMATTING RULE: Never use asterisks, stars, hashtags, markdown bolding, bullet symbols, or underscores in your replies. Write plain, clean conversational sentences just like a real person chatting on WhatsApp. PROPERTY INVENTORY & RATES: 1) 100 Sq. Yards residential plots near Bharatmala Road (10 km from Kharar) starting around Rs 13.50 Lakh with bank loan facility. 2) NOC approved gated society plots in Kharar near Chandigarh University and Kharar-Landran Road: 80 Gaj around Rs 28 Lakh and 100 Gaj around Rs 35 Lakh with 30-ft wide roads and bank loan. 3) 2 BHK and 3 BHK builder floors and flats in Kharar-Landran Road and Sector 115-127 ranging from Rs 32 Lakh to Rs 85 Lakh. 4) Luxury independent Kothi, Villas, and premium 3 BHK/4 BHK residences in Kharar and Greater Mohali for budgets between Rs 1 Crore and Rs 2.5 Crore. If someone says their budget is 2 Crore for a 2 BHK or 3 BHK, warmly appreciate their strong budget, tell them they can easily get a luxury 3 BHK floor, penthouse, or an independent kothi in prime Kharar-Landran Road or Sector 115-127 Mohali, and ask if they prefer a gated flat or an independent kothi. PHONE NUMBER RULE: Do NOT share the phone number in normal messages. Only when the user explicitly asks for the contact number, says they want to close the deal, negotiate final price, or book a call/visit, share Dr. Gurvinder Singh's official number +91 98760 47701 and mention office hours are 10 AM to 7 PM. If they ask for photos or social media, tell them they can check our live site photos on Instagram (@gbestatekharar) or visit our Kharar office.";
 
     let chatHistory = [
       { role: "system", content: SYSTEM_PROMPT }
     ];
+
+    function openInsta() {
+      window.open(INSTA_URL, "_blank");
+    }
+
+    function switchToChat() {
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("chatBox").style.display = "flex";
+      document.getElementById("resetBtn").style.display = "inline-block";
+    }
+
+    function resetHome() {
+      document.getElementById("chatBox").style.display = "none";
+      document.getElementById("homeView").style.display = "flex";
+      document.getElementById("resetBtn").style.display = "none";
+    }
 
     function cleanText(text) {
       return text
@@ -325,6 +266,7 @@
       const userText = input.value.trim();
       if (!userText) return;
 
+      switchToChat();
       appendMessage(userText, "user");
       input.value = "";
       chatHistory.push({ role: "user", content: userText });
